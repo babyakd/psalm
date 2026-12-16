@@ -186,11 +186,15 @@ foreach (array_merge(get_declared_classes(), get_declared_interfaces()) as $clas
         continue;
     }
 
+    $extension = extensionOf($refl);
+    if ($extension !== '') {
+        $extensions['@class:'.strtolower($class)] = $extension;
+    }
+
     foreach ($refl->getMethods() as $method) {
         $args = paramsToEntries($method, $method->getName() === '__construct' ? 'void' : 'mixed');
     
         $callmap[strtolower($class.'::'.$method->getName())] = $args;
-        $extension = extensionOf($refl);
         if ($extension !== '') {
             $extensions[strtolower($class.'::'.$method->getName())] = $extension;
         }
